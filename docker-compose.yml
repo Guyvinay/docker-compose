@@ -28,6 +28,43 @@ services:
           memory: 600m
           cpus: '1.0'
 
+#  openproject:
+#    image: openproject/openproject:18
+#    container_name: openproject
+#    restart: unless-stopped
+#    ports:
+#      - "8080:80"
+#    environment:
+#      OPENPROJECT_HOST__NAME: localhost:8080
+#      OPENPROJECT_HTTPS: "false"
+#      SECRET_KEY_BASE: "59615d9fc750473f25fac42b753a18abf854b22577c52ab5e34dd546fc465b793157d8ca334efbb853813119b8d6f8ff682954bcb36e2c07651b96d3408c016c"
+#    volumes:
+#      - openproject_pgdata:/var/openproject/pgdata
+#      - openproject_assets:/var/openproject/assets
+#    networks:
+#      - my_network
+
+#  mysql:
+#    image: mysql:8.0
+#    container_name: mysql
+#    restart: always
+#    ports:
+#      - "3306:3306"
+#    volumes:
+#      - mysql_data:/var/lib/mysql
+#    networks:
+#      - my_network
+#    environment:
+#      MYSQL_ROOT_PASSWORD: root
+#      # MYSQL_DATABASE: init_db
+#      # MYSQL_USER: app_user
+#      # MYSQL_PASSWORD: app_password
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 600m
+#          cpus: '1.0'
+
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.14.0
     container_name: elasticsearch
@@ -48,32 +85,32 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '1.0'
-          memory: 1g
+          cpus: '0.5'
+          memory: 768m
         reservations:
-          memory: 600m
+          memory: 512m
 
-  kibana:
-    image: docker.elastic.co/kibana/kibana:8.14.0
-    container_name: kibana
-    restart: always
-    ports:
-      - "5601:5601"
-    depends_on:
-      - elasticsearch
-    environment:
-      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
-      - xpack.security.enabled=false
-      - NODE_OPTIONS=--max-old-space-size=512   # limit Node.js memory usage
-    volumes:
-      - kibana_data:/usr/share/kibana/data
-    networks:
-      - my_network
-    deploy:
-      resources:
-        limits:
-          cpus: '1.0'
-          memory: 600m
+#  kibana:
+#    image: docker.elastic.co/kibana/kibana:8.14.0
+#    container_name: kibana
+#    restart: always
+#    ports:
+#      - "5601:5601"
+#    depends_on:
+#      - elasticsearch
+#    environment:
+#      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+#      - xpack.security.enabled=false
+#      - NODE_OPTIONS=--max-old-space-size=512   # limit Node.js memory usage
+#    volumes:
+#      - kibana_data:/usr/share/kibana/data
+#    networks:
+#      - my_network
+#    deploy:
+#      resources:
+#        limits:
+#          cpus: '1.0'
+#          memory: 600m
 
   rabbitmq:
     image: rabbitmq:3.12-management
@@ -97,7 +134,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '1.0'
+          cpus: '0.5'
           memory: 600m
 
   redis:
@@ -138,26 +175,26 @@ services:
 #          cpus: '1.0'
 #          memory: 600m
 
-  nexus:
-    image: sonatype/nexus3
-    container_name: nexus
-    restart: always
-    ports:
-      - "8081:8081"  # Nexus UI
-      - "8082:8082"  # Repository Port
-      - "5000:5000"
-    volumes:
-      - nexus_data:/nexus-data
-    networks: # admin admin123
-      - my_network
-    environment:
-      - INSTALL4J_ADD_VM_PARAMS=-Xms512m -Xmx1024m -XX:MaxDirectMemorySize=1024m -Djava.util.prefs.userRoot=/nexus-data/javaprefs
-      - NEXUS_SECURITY_RANDOMPASSWORD=false  # Disables random admin password, default: admin/admin123
-    deploy:
-      resources:
-        limits:
-          cpus: '0.6'
-          memory: 600m
+#  nexus:
+#    image: sonatype/nexus3
+#    container_name: nexus
+#    restart: always
+#    ports:
+#      - "8081:8081"  # Nexus UI
+#      - "8082:8082"  # Repository Port
+#      - "5000:5000"
+#    volumes:
+#      - nexus_data:/nexus-data
+#    networks: # admin admin123
+#      - my_network
+#    environment:
+#      - INSTALL4J_ADD_VM_PARAMS=-Xms512m -Xmx1024m -XX:MaxDirectMemorySize=1024m -Djava.util.prefs.userRoot=/nexus-data/javaprefs
+#      - NEXUS_SECURITY_RANDOMPASSWORD=false  # Disables random admin password, default: admin/admin123
+#    deploy:
+#      resources:
+#        limits:
+#          cpus: '0.6'
+#          memory: 600m
 
 #  keycloak:
 #    image: quay.io/keycloak/keycloak:25.0.6   # latest stable as of Aug 2025
@@ -257,7 +294,7 @@ services:
 #     - RABBIT_HOST=rabbitmq
 #     - RABBIT_PORT=5672
 #     - RABBIT_MANAGEMENT_BASE_URL=http://rabbitmq:15672/api
-#
+
 #  pgadmin:
 #    image: dpage/pgadmin4
 #    container_name: pgadmin
@@ -603,18 +640,21 @@ services:
 
 volumes:
   pg_data:
+#  openproject_pgdata:
+#  openproject_assets:
+#  mysql_data:
 #  pgadmin_data:
   rabbitmq_data:
 #  newrelic:
   redis_data:
-  nexus_data:
+#  nexus_data:
 #  prometheus_data:
 #  loki_data:
 #  grafana_data:
 #  jenkins_home:
   es_data:
-  kibana_data:
-#  localstack_data:
+#  kibana_data:
+#  localstack_data::
 #  prometheus_data:
 #  loki_data:
 #  grafana_data:
